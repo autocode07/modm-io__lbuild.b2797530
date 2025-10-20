@@ -54,16 +54,6 @@ def _copytree(logger, src, dst, ignore=None,
         if filename not in ignored:
             sourcepath = os.path.join(src, filename)
             destpath = os.path.join(dst, filename)
-            if fn_isdir(sourcepath):
-                _copytree(logger, sourcepath, destpath, ignore, fn_listdir, fn_isdir, fn_copy)
-            else:
-                starttime = time.time()
-                if not os.path.exists(dst):
-                    os.makedirs(dst)
-                _copyfile(sourcepath, destpath, fn_copy)
-                endtime = time.time()
-                total = endtime - starttime
-                logger(sourcepath, destpath, total)
 
 
 class Environment:
