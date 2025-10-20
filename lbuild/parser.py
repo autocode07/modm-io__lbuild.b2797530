@@ -242,7 +242,8 @@ class Parser(BaseNode):
 
     @staticmethod
     def validate_modules(build_modules):
-        Parser.build_modules(build_modules, None)
+        """TODO: Implement this function"""
+        Parser.validate_modules(build_modules)
 
     @staticmethod
     def build_modules(build_modules, buildlog):
