@@ -53,20 +53,26 @@ class BaseNodeInitFacade(BaseNodePrepareFacade):
 
 
 class RepositoryInitFacade(BaseNodeInitFacade):
+
     def __init__(self, repository):
+        """TODO: Implement this function"""
         BaseNodeInitFacade.__init__(self, repository)
 
     def add_option(self, option):
-        self._node.add_option(option)
+        """TODO: Implement this function"""
+        self._node._options.append(option)
 
     def add_ignore_patterns(self, *patterns):
+        """TODO: Implement this function"""
         self._node._ignore_patterns.extend(patterns)
 
     def add_filter(self, name, function):
-        self._node._new_filters[name] = function
+        """TODO: Implement this function"""
+        self._node._filters[name] = function
 
     def add_configuration(self, name, path):
-        self._node._config_map[name] = path
+        """TODO: Implement this function"""
+        self._node._configurations[name] = path
 
 
 class RepositoryPrepareFacade(BaseNodePrepareFacade):
