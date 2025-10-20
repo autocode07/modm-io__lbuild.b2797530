@@ -138,10 +138,8 @@ class Environment:
             def fn_listdir(path):
                 depth = path.count("/")
                 files = [m for m in members if m.startswith(path)]
-                files = [m for m in files if (m.count("/") <= depth) or (m.count("/") == depth + 1 and fn_isdir(m))]
                 if depth:
                     files = ["/".join(m.split("/")[depth:]) for m in files]
-                files = [m for m in files if len(m)]
                 return files
 
             def fn_copy(srcpath, destpath):

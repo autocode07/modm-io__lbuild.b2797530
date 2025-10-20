@@ -101,7 +101,8 @@ class ModuleInit:
 
     @property
     def fullname(self):
-        return self.parent + ":" + self.name
+        """TODO: Implement this function"""
+        pass
 
     def init(self):
         # Execute init() function from module to get module name
