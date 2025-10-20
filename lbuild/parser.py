@@ -175,35 +175,32 @@ class Parser(BaseNode):
         Returns:
             list: Required modules for the given list of modules.
         """
-        selected_modules = requested_modules.copy()
-
-        LOGGER.info("Selected modules: {}".format(
-                    ", ".join(sorted([module.fullname for module in selected_modules]))))
-
-        current = selected_modules
-        while depth > 0:
-            additional = []
-            for module in current:
-                for dependency in module.dependencies:
-                    if dependency not in selected_modules and dependency not in additional:
-                        LOGGER.debug("Add dependency: " + dependency.fullname)
-                        additional.append(dependency)
-            if not additional:
-                # Abort if no new dependencies are being found
+        if depth <= 0:
+            return list(requested_modules)
+    
+        # Convert to set for efficient lookups and to avoid duplicates
+        required_modules = set(requested_modules)
+        # Track modules to process at each level
+        current_level = set(requested_modules)
+    
+        for current_depth in range(depth):
+            if not current_level:
                 break
-            selected_modules.extend(additional)
-            current = additional
-            additional = []
-            depth -= 1
-
-        # disable all non-selected modules
-        for module in self.all_modules():
-            if module._available:
-                module._selected = module in selected_modules
-
-        self._update();
-
-        return selected_modules
+            
+            next_level = set()
+        
+            for module in current_level:
+                # Get dependencies for this module
+                if hasattr(module, 'dependencies'):
+                    for dep in module.dependencies:
+                        # Only add if we haven't seen this dependency before
+                        if dep not in required_modules:
+                            required_modules.add(dep)
+                            next_level.add(dep)
+        
+            current_level = next_level
+    
+        return list(required_modules)
 
     def find_module(self, name):
         return self.module_resolver[name]
