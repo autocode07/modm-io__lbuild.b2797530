@@ -104,17 +104,9 @@ class ModuleInit:
         return self.parent + ":" + self.name
 
     def init(self):
-        # Execute init() function from module to get module name
-        lbuild.utils.with_forward_exception(self, lambda: self.functions['init'](ModuleInitFacade(self)))
-
-        if self.name is None:
-            raise LbuildException("The init(module) function must set a module name! " \
-                                "Please set the 'name' attribute.")
-
-        if self.parent.startswith(":"):
-            self.parent = self.repository.name + self.parent
-        if not self.parent.startswith(self.repository.name):
-            self.parent = self.repository.name + ":" + self.parent
+        """TODO: Implement this function"""
+        lbuild.utils.with_forward_exception(self,
+                lambda: self.functions["init"](ModuleInitFacade(self)))
 
     def prepare(self):
         is_available = lbuild.utils.with_forward_exception(self,
